@@ -1,0 +1,51 @@
+[package]
+name = "menulator"
+version = "0.1.0"
+edition = "2024"
+default-run = "menulator"
+description = "Native macOS menu bar scientific calculator with the Casio fx-991EX key layout"
+repository = "https://github.com/2geik/menulator"
+readme = "README.md"
+keywords = ["calculator", "macos", "menubar", "scientific", "appkit"]
+publish = false
+
+[lib]
+name = "calc"
+path = "src/calc/mod.rs"
+
+[[bin]]
+name = "menulator"
+path = "src/main.rs"
+
+[dependencies]
+astro-float = { version = "0.9.6", default-features = false, features = ["std"] }
+num-bigint = "0.4.8"
+num-integer = "0.1.47"
+num-rational = "0.4.2"
+num-traits = "0.2.19"
+block2 = "0.6.2"
+dispatch2 = "0.3.1"
+objc2 = "0.6.5"
+objc2-app-kit = "0.3.2"
+objc2-foundation = "0.3.2"
+
+[features]
+# Arayüzü PNG'ye çizen geliştirme aracı
+snapshot = []
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Hızlı derlenen, hızlı çalışan geliştirme/test profili
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
